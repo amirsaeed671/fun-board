@@ -30,7 +30,7 @@ export function LeaderboardView({
   showTable = true,
   showPodium = true,
 }: Props) {
-  const [view, setView] = useState<View>("points")
+  const [view, setView] = useState<View>("elo")
 
   const byId = new Map(players.map((p) => [p.id, p]))
   const ordered =
@@ -38,16 +38,16 @@ export function LeaderboardView({
       ? [...players].sort((a, b) => b.elo - a.elo)
       : view === "goals"
         ? [...players].sort(
-            (a, b) =>
-              b.goals_for - a.goals_for ||
-              b.goals_for - b.goals_against - (a.goals_for - a.goals_against)
-          )
+          (a, b) =>
+            b.goals_for - a.goals_for ||
+            b.goals_for - b.goals_against - (a.goals_for - a.goals_against)
+        )
         : (pointsOrder.map((id) => byId.get(id)).filter(Boolean) as Player[])
 
   return (
     <div className="space-y-4">
       <div className="inline-flex rounded-lg border border-border bg-secondary/50 p-1">
-        {(["points", "elo", "goals"] as const).map((v) => (
+        {(["elo"] as const).map((v) => (
           <button
             key={v}
             onClick={() => setView(v)}
