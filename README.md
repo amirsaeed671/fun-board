@@ -1,5 +1,7 @@
 # ⚽ fun-board — FIFA Weekend Leaderboard
 
+[![CI](https://github.com/amirsaeed671/fun-board/actions/workflows/ci.yml/badge.svg)](https://github.com/amirsaeed671/fun-board/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 A playful, multi-tenant leaderboard for tracking FIFA matches with your mates. Every registered user gets **their own board** — players, matches, tournaments, Elo ratings and rich stats — with a **public, read-only share link** anyone can open. Only the logged-in owner can edit.
 
 - 🏆 **Points table** (Win 3 / Draw 1 / Loss 0) **and Elo ratings**, side by side with an animated toggle
@@ -131,3 +133,8 @@ Covers Elo replay (zero-sum, chaining, draws), points-table ordering with head-t
 - Uses raw SQL (not an ORM) and the DiceBear HTTP API by design.
 - Leaderboard rank **movement arrows** (▲▼ vs last match day) are not tracked in v0.
 - v1 ideas: player logins, multi-admin boards, deeper match stats, real-time sync.
+
+---
+
+## License
+[MIT](LICENSE)
